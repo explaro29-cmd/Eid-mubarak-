@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eid Gift for Manahil</title>
+  <style>
+    :root{
+      --bg1:#07132a;
+      --bg2:#10254a;
+      --bg3:#060b18;
+      --gold:#ffd56a;
+      --gold-dark:#e9bb46;
+      --white:#ffffff;
+      --soft:#eef6ff;
+      --glass:rgba(255,255,255,0.10);
+      --glass-2:rgba(255,255,255,0.06);
+      --border:rgba(255,255,255,0.16);
+      --shadow:0 15px 40px rgba(0,0,0,0.28);
+    }
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+      min-height:100vh;
+      overflow-x:hidden;
+      color:var(--white);
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background:
+        radial-gradient(circle at top, #1a3b75 0%, var(--bg2) 35%, var(--bg1) 60%, var(--bg3) 100%);
+      position:relative;
+    }
+
+    .stars{
+      position:fixed;
+      inset:0;
+      z-index:0;
+      pointer-events:none;
+    }
+
+    .star{
+      position:absolute;
+      width:3px;
+      height:3px;
+      background:#fff;
+      border-radius:50%;
+      box-shadow:0 0 8px rgba(255,255,255,0.8);
+      animation:twinkle 2.8s infinite ease-in-out;
+      opacity:0.9;
+    }
+
+    @keyframes twinkle{
+      0%,100%{ transform:scale(0.8); opacity:0.35; }
+      50%{ transform:scale(1.5); opacity:1; }
+    }
+
+    .moon{
+      position:fixed;
+      top:60px;
+      right:80px;
+      width:130px;
+      height:130px;
+      border-radius:50%;
+      background:radial-gradient(circle at 30% 30%, #fff4b8 0%, #ffd56a 60%, #ebb845 100%);
+      box-shadow:0 0 35px rgba(255,213,106,0.4);
+      z-index:1;
+      pointer-events:none;
+    }
+
+    .moon::after{
+      content:"";
+      position:absolute;
+      top:14px;
+      left:28px;
+      width:106px;
+      height:106px;
+      border-radius:50%;
+      background:radial-gradient(circle at top, #10254a 0%, #07132a 60%, #060b18 100%);
+    }
+
+    .lantern{
+      position:fixed;
+      top:0;
+      width:68px;
+      height:120px;
+      border-radius:18px;
+      border:2px solid rgba(255,213,106,0.9);
+      background:linear-gradient(180deg, rgba(255,213,106,0.28), rgba(255,143,82,0.10));
+      box-shadow:0 0 25px rgba(255,213,106,0.22);
+      z-index:2;
+      pointer-events:none;
+      transform-origin:top center;
+    }
+
+    .lantern::before{
+      content:"";
+      position:absolute;
+      top:-80px;
+      left:50%;
+      transform:translateX(-50%);
+      width:2px;
+      height:80px;
+      background:rgba(255,255,255,0.45);
+    }
+
+    .lantern::after{
+      content:"";
+      position:absolute;
+      inset:14px;
+      border-radius:12px;
+      border:2px solid rgba(255,250,220,0.35);
+      background:radial-gradient(circle, rgba(255,242,176,0.55), rgba(255,177,71,0.12));
+    }
+
+    .lantern-left{
+      left:6%;
+      animation:swayLeft 4.2s ease-in-out infinite;
+    }
+
+    .lantern-right{
+      right:6%;
+      animation:swayRight 4.6s ease-in-out infinite;
+    }
+
+    @keyframes swayLeft{
+      0%,100%{ transform:rotate(4deg); }
+      50%{ transform:rotate(-4deg); }
+    }
+
+    @keyframes swayRight{
+      0%,100%{ transform:rotate(-4deg); }
+      50%{ transform:rotate(4deg); }
+    }
+
+    .intro{
+      position:fixed;
+      inset:0;
+      z-index:100;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:20px;
+      background:linear-gradient(180deg, rgba(7,19,42,0.80), rgba(6,11,24,0.95));
+      transition:0.9s ease;
+    }
+
+    .intro.fade-out{
+      opacity:0;
+      visibility:hidden;
+    }
+
+    .intro-card{
+      width:min(92%, 760px);
+      text-align:center;
+      padding:38px 28px;
+      border-radius:28px;
+      background:rgba(255,255,255,0.08);
+      border:1px solid rgba(255,255,255,0.14);
+      box-shadow:var(--shadow);
+      backdrop-filter:blur(12px);
+      animation:floatBox 4.5s ease-in-out infinite;
+    }
+
+    @keyframes floatBox{
+      0%,100%{ transform:translateY(0); }
+      50%{ transform:translateY(-8px); }
+    }
+
+    .intro-card h1{
+      font-size:clamp(2rem, 6vw, 4rem);
+      color:var(--gold);
+      text-shadow:0 0 14px rgba(255,213,106,0.35);
+      margin-bottom:14px;
+    }
+
+    .intro-card p{
+      color:var(--soft);
+      font-size:1.05rem;
+      line-height:1.8;
+      max-width:620px;
+      margin:0 auto 24px;
+    }
+
+    .btn{
+      border:none;
+      outline:none;
+      cursor:pointer;
+      padding:14px 24px;
+      border-radius:999px;
+      font-size:1rem;
+      font-weight:700;
+      color:#10254a;
+      background:linear-gradient(135deg, var(--gold), #fff1b2);
+      box-shadow:0 10px 22px rgba(255,213,106,0.18);
+      transition:0.3s ease;
+    }
+
+    .btn:hover{
+      transform:translateY(-2px) scale(1.02);
+      box-shadow:0 12px 28px rgba(255,213,106,0.28);
+    }
+
+    .btn.secondary{
+      color:#fff;
+      background:linear-gradient(135deg, rgba(255,255,255,0.16), rgba(255,255,255,0.08));
+      border:1px solid rgba(255,255,255,0.14);
+      box-shadow:none;
+    }
+
+    .gift-page{
+      position:relative;
+      z-index:5;
+      max-width:1200px;
+      margin:0 auto;
+      padding:110px 18px 40px;
+      opacity:0;
+      transform:translateY(18px);
+      transition:0.8s ease;
+    }
+
+    .gift-page.show{
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    .hidden{
+      display:none;
+    }
+
+    .hero{
+      text-align:center;
+      margin-bottom:32px;
+    }
+
+    .tag{
+      display:inline-block;
+      margin-bottom:14px;
+      padding:8px 16px;
+      border-radius:999px;
+      background:rgba(255,255,255,0.08);
+      border:1px solid rgba(255,255,255,0.14);
+      color:var(--soft);
+      font-size:0.95rem;
+      letter-spacing:0.5px;
+    }
+
+    .glow{
+      font-size:clamp(2.2rem, 7vw, 4.8rem);
+      line-height:1.1;
+      color:var(--gold);
+      text-shadow:0 0 18px rgba(255,213,106,0.38);
+      margin-bottom:10px;
+    }
+
+    .type-line{
+      max-width:820px;
+      margin:0 auto;
+      color:var(--soft);
+      font-size:1.08rem;
+      line-height:1.9;
+      min-height:66px;
+      padding:0 6px;
+    }
+
+    .controls{
+      margin-top:24px;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+
+    .card-wrap{
+      display:grid;
+      grid-template-columns:1fr 1.1fr;
+      gap:24px;
+      align-items:stretch;
+      margin-top:26px;
+    }
+
+    .panel{
+      background:var(--glass);
+      border:1px solid var(--border);
+      backdrop-filter:blur(12px);
+      border-radius:28px;
+      padding:22px;
+      box-shadow:var(--shadow);
+      transition:0.3s ease;
+    }
+
+    .panel:hover{
+      transform:translateY(-4px);
+    }
+
+    .photo-frame{
+      position:relative;
+      width:min(100%, 360px);
+      margin:0 auto;
+      overflow:hidden;
+      border-radius:24px;
+      border:3px solid rgba(255,213,106,0.75);
+      box-shadow:0 0 22px rgba(255,213,106,0.16);
+      aspect-ratio:1 / 1.15;
+      background:rgba(255,255,255,0.06);
+    }
+
+    .photo-frame img,
+    .memory img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+    }
+
+    .photo-label{
+      position:absolute;
+      left:0;
+      right:0;
+      bottom:0;
+      padding:12px 14px;
+      text-align:center;
+      color:#fff;
+      font-size:0.95rem;
+      background:linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,0.75));
+    }
+
+    .message-box h2{
+      color:var(--gold);
+      font-size:2rem;
+      margin-bottom:16px;
+    }
+
+    .message-box p{
+      color:var(--soft);
+      line-height:1.9;
+      font-size:1.03rem;
+      margin-bottom:12px;
+    }
+
+    .signature{
+      margin-top:10px;
+      padding-top:10px;
+      border-top:1px solid rgba(255,255,255,0.15);
+      color:var(--gold);
+      font-weight:700;
+      line-height:1.8;
+    }
+
+    .section-title{
+      text-align:center;
+      margin:34px 0 18px;
+      color:var(--gold);
+      font-size:clamp(1.6rem, 4vw, 2.2rem);
+    }
+
+    .wish-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(190px, 1fr));
+      gap:18px;
+    }
+
+    .wish-item{
+      text-align:center;
+      padding:22px 16px;
+      border-radius:22px;
+      background:var(--glass-2);
+      border:1px solid var(--border);
+      backdrop-filter:blur(8px);
+      box-shadow:var(--shadow);
+      transition:0.3s ease;
+    }
+
+    .wish-item:hover{
+      transform:translateY(-6px);
+    }
+
+    .wish-item span{
+      display:block;
+      font-size:2rem;
+      margin-bottom:10px;
+    }
+
+    .wish-item h3{
+      color:var(--gold);
+      margin-bottom:8px;
+      font-size:1.2rem;
+    }
+
+    .wish-item p{
+      color:var(--soft);
+      line-height:1.7;
+      font-size:0.97rem;
+    }
+
+    .gallery{
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));
+      gap:20px;
+    }
+
+    .memory{
+      overflow:hidden;
+      padding:0;
+    }
+
+    .memory .img-box{
+      width:100%;
+      aspect-ratio:1 / 0.78;
+      overflow:hidden;
+    }
+
+    .memory p{
+      padding:15px 16px 18px;
+      color:var(--soft);
+      text-align:center;
+      line-height:1.7;
+    }
+
+    footer{
+      text-align:center;
+      padding:30px 0 10px;
+      color:rgba(255,255,255,0.82);
+      font-size:0.96rem;
+    }
+
+    .modal{
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,0.55);
+      backdrop-filter:blur(6px);
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      z-index:120;
+      opacity:0;
+      visibility:hidden;
+      transition:0.35s ease;
+      padding:18px;
+    }
+
+    .modal.active{
+      opacity:1;
+      visibility:visible;
+    }
+
+    .modal-box{
+      width:min(92%, 520px);
+      border-radius:26px;
+      padding:28px 24px;
+      text-align:center;
+      background:rgba(16,37,74,0.88);
+      border:1px solid rgba(255,255,255,0.14);
+      box-shadow:var(--shadow);
+    }
+
+    .modal-box h3{
+      color:var(--gold);
+      font-size:1.8rem;
+      margin-bottom:12px;
+    }
+
+    .modal-box p{
+      color:var(--soft);
+      line-height:1.9;
+      margin-bottom:18px;
+    }
+
+    .confetti{
+      position:fixed;
+      top:-10vh;
+      z-index:150;
+      pointer-events:none;
+      animation:fall linear forwards;
+      user-select:none;
+    }
+
+    @keyframes fall{
+      to{
+        transform:translateY(120vh) rotate(360deg);
+        opacity:0;
+      }
+    }
+
+    @media (max-width: 900px){
+      .card-wrap{
+        grid-template-columns:1fr;
+      }
+
+      .moon{
+        width:100px;
+        height:100px;
+        right:20px;
+        top:30px;
+      }
+
+      .moon::after{
+        width:80px;
+        height:80px;
+        left:22px;
+        top:10px;
+      }
+    }
+
+    @media (max-width: 600px){
+      .lantern{
+        width:52px;
+        height:96px;
+      }
+
+      .intro-card{
+        padding:30px 20px;
+      }
+
+      .panel{
+        padding:18px;
+      }
+
+      .message-box h2{
+        font-size:1.6rem;
+      }
+
+      .type-line{
+        min-height:88px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="stars" id="stars"></div>
+  <div class="moon"></div>
+  <div class="lantern lantern-left"></div>
+  <div class="lantern lantern-right"></div>
+
+  <div class="intro" id="intro">
+    <div class="intro-card">
+      <h1>Eid Gift for Manahil 🌙</h1>
+      <p>
+        A small Eid surprise made with friendship, respect, warm wishes,
+        and a little bit of creativity.
+      </p>
+      <button class="btn" id="openBtn">Open the Gift</button>
+    </div>
+  </div>
+
+  <audio id="bgMusic" loop>
+    <source src="eid-song.mp3" type="audio/mpeg">
+  </audio>
+
+  <main class="gift-page hidden" id="giftPage">
+    <section class="hero">
+      <div class="tag">Eid Special • Best Friend Edition</div>
+      <h1 class="glow">Eid Mubarak, Manahil ✨</h1>
+      <p class="type-line" id="typewriter"></p>
+
+      <div class="controls">
+        <button class="btn secondary" id="musicBtn">🎵 Play Music</button>
+        <button class="btn" id="surpriseBtn">🌙 Special Wish</button>
+      </div>
+    </section>
+
+    <section class="card-wrap">
+      <div class="panel">
+        <div class="photo-frame">
+          <img src="manahil.jpg" alt="Manahil Photo">
+          <div class="photo-label">Bright Smile • Beautiful Eid • Happy Moments</div>
+        </div>
+      </div>
+
+      <div class="panel message-box">
+        <h2>For My Best Friend</h2>
+        <p>Dear Manahil,</p>
+        <p>
+          On this beautiful Eid, I wanted to make something special just for you.
+          Thank you for being such a kind, genuine, and wonderful friend.
+          May this Eid bring peace to your heart, joy to your home, and countless reasons to smile.
+        </p>
+        <p>
+          May your life always be filled with blessings, success, happiness, and beautiful memories.
+          Keep shining, keep smiling, and keep being the amazing person you are.
+        </p>
+        <p>
+          Wishing you a day full of love from family, happiness in every moment, and blessings in every step.
+        </p>
+
+        <div class="signature">
+          With warm wishes and respect,<br>
+          Your best friend 🌙
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">Eid Wishes For You</h2>
+      <div class="wish-grid">
+        <div class="wish-item">
+          <span>✨</span>
+          <h3>Peace</h3>
+          <p>May your heart always stay calm, peaceful, and full of light.</p>
+        </div>
+
+        <div class="wish-item">
+          <span>🌸</span>
+          <h3>Happiness</h3>
+          <p>May your Eid be filled with smiles, laughter, and beautiful moments.</p>
+        </div>
+
+        <div class="wish-item">
+          <span>🌟</span>
+          <h3>Success</h3>
+          <p>May every dream you work for turn into something wonderful.</p>
+        </div>
+
+        <div class="wish-item">
+          <span>🕌</span>
+          <h3>Blessings</h3>
+          <p>May Allah shower endless blessings upon you and your family.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">Beautiful Memories</h2>
+      <div class="gallery">
+        <div class="memory panel">
+          <div class="img-box">
+            <img src="memory1.jpg" alt="Memory 1">
+          </div>
+          <p>A lovely moment to remember on this special Eid.</p>
+        </div>
+
+        <div class="memory panel">
+          <div class="img-box">
+            <img src="memory2.jpg" alt="Memory 2">
+          </div>
+          <p>Another smile, another memory, another reason to celebrate.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Made specially for Eid with friendship, respect, and good wishes.
+    </footer>
+  </main>
+
+  <div class="modal" id="wishModal">
+    <div class="modal-box">
+      <h3>Special Dua For You 🌙</h3>
+      <p>
+        May Allah fill your life with mercy, your home with joy,
+        your path with success, and your Eid with unforgettable happiness.
+        Ameen.
+      </p>
+      <button class="btn" id="closeModal">Close</button>
+    </div>
+  </div>
+
+  <script>
+    const starsContainer = document.getElementById("stars");
+    const openBtn = document.getElementById("openBtn");
+    const intro = document.getElementById("intro");
+    const giftPage = document.getElementById("giftPage");
+    const typewriter = document.getElementById("typewriter");
+    const musicBtn = document.getElementById("musicBtn");
+    const surpriseBtn = document.getElementById("surpriseBtn");
+    const closeModal = document.getElementById("closeModal");
+    const wishModal = document.getElementById("wishModal");
+    const bgMusic = document.getElementById("bgMusic");
+
+    let started = false;
+
+    function createStars() {
+      for (let i = 0; i < 120; i++) {
+        const star = document.createElement("span");
+        star.className = "star";
+        star.style.left = Math.random() * 100 + "vw";
+        star.style.top = Math.random() * 100 + "vh";
+        star.style.animationDelay = Math.random() * 3 + "s";
+        star.style.animationDuration = (1.6 + Math.random() * 2.6) + "s";
+        star.style.opacity = 0.4 + Math.random() * 0.6;
+        starsContainer.appendChild(star);
+      }
+    }
+
+    function typeWriterEffect(text, speed = 40) {
+      typewriter.textContent = "";
+      let i = 0;
+      const timer = setInterval(() => {
+        typewriter.textContent += text.charAt(i);
+        i++;
+        if (i >= text.length) clearInterval(timer);
+      }, speed);
+    }
+
+    function launchConfetti(count = 40) {
+      const icons = ["✨", "⭐", "🌙", "🎉", "💫", "🕌"];
+      for (let i = 0; i < count; i++) {
+        const piece = document.createElement("div");
+        piece.className = "confetti";
+        piece.textContent = icons[Math.floor(Math.random() * icons.length)];
+        piece.style.left = Math.random() * 100 + "vw";
+        piece.style.fontSize = (16 + Math.random() * 18) + "px";
+        piece.style.animationDuration = (3 + Math.random() * 3) + "s";
+        piece.style.animationDelay = (Math.random() * 0.5) + "s";
+        document.body.appendChild(piece);
+
+        setTimeout(() => {
+          piece.remove();
+        }, 7000);
+      }
+    }
+
+    function playMusic() {
+      bgMusic.play()
+        .then(() => {
+          musicBtn.textContent = "⏸ Pause Music";
+        })
+        .catch(() => {
+          musicBtn.textContent = "🎵 Tap Again for Music";
+        });
+    }
+
+    function makeFallbackImage(img) {
+      const label = img.alt || "Photo";
+      const svg = `
+        <svg xmlns='http://www.w3.org/2000/svg' width='900' height='700'>
+          <defs>
+            <linearGradient id='g' x1='0' x2='1' y1='0' y2='1'>
+              <stop offset='0%' stop-color='#17356a'/>
+              <stop offset='100%' stop-color='#0b1a36'/>
+            </linearGradient>
+          </defs>
+          <rect width='100%' height='100%' fill='url(#g)'/>
+          <circle cx='450' cy='250' r='90' fill='rgba(255,213,106,0.15)' stroke='#ffd56a' stroke-width='4'/>
+          <text x='50%' y='57%' text-anchor='middle' fill='#ffd56a' font-size='44' font-family='Arial'>${label}</text>
+          <text x='50%' y='65%' text-anchor='middle' fill='white' font-size='24' font-family='Arial'>
+            Add this image file in your Acode folder
+          </text>
+        </svg>
+      `;
+      img.src = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    function setupImageFallbacks() {
+      document.querySelectorAll("img").forEach(img => {
+        img.addEventListener("error", () => makeFallbackImage(img));
+        if (img.complete && img.naturalWidth === 0) {
+          makeFallbackImage(img);
+        }
+      });
+    }
+
+    openBtn.addEventListener("click", () => {
+      if (!started) {
+        started = true;
+        giftPage.classList.remove("hidden");
+        requestAnimationFrame(() => {
+          giftPage.classList.add("show");
+        });
+
+        intro.classList.add("fade-out");
+
+        typeWriterEffect(
+          "A warm Eid surprise for a kind, talented, and wonderful friend. May your day shine with happiness, blessings, and beautiful memories."
+        );
+
+        launchConfetti(55);
+        playMusic();
+
+        setTimeout(() => {
+          intro.style.display = "none";
+        }, 900);
+      }
+    });
+
+    musicBtn.addEventListener("click", () => {
+      if (bgMusic.paused) {
+        playMusic();
+      } else {
+        bgMusic.pause();
+        musicBtn.textContent = "🎵 Play Music";
+      }
+    });
+
+    surpriseBtn.addEventListener("click", () => {
+      wishModal.classList.add("active");
+      launchConfetti(28);
+    });
+
+    closeModal.addEventListener("click", () => {
+      wishModal.classList.remove("active");
+    });
+
+    wishModal.addEventListener("click", (e) => {
+      if (e.target === wishModal) {
+        wishModal.classList.remove("active");
+      }
+    });
+
+    window.addEventListener("load", () => {
+      createStars();
+      setupImageFallbacks();
+    });
+  </script>
+</body>
+</html>
